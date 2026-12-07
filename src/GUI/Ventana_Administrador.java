@@ -3,12 +3,13 @@ package GUI;
 import Control.Receta_Control;
 import Control.Sesion_Control;
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class Ventana_Administrador extends JFrame {
 
-    //Declaración de variables
+    // Declaración de variables
     JMenuBar menuBar;
     JMenu archivo, editar;
     JMenuItem agregar, consultar, eliminar;
@@ -16,31 +17,36 @@ public class Ventana_Administrador extends JFrame {
     JMenuItem salir;
     JLabel titulo, info;
 
-    //Propiedades de la ventana
+    // Propiedades de la ventana
     public Ventana_Administrador(){
         setTitle("Recetario - Administrador");
-        setSize(350, 200);
+        setSize(420, 240);
+        setResizable(false);
         setLayout(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
+        getContentPane().setBackground(new Color(15, 32, 60));
         componentes();
         setVisible(true);
     }
 
-    //Creación de objetos
+    // Creación de objetos
     public void componentes(){
         titulo = new JLabel("Panel de administrador");
-        titulo.setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 22));
-        titulo.setBounds(0, 35, 344, 30);
+        titulo.setFont(new Font("Segoe UI", Font.BOLD, 23));
+        titulo.setForeground(Color.WHITE);
+        titulo.setBounds(0, 40, 414, 35);
         titulo.setHorizontalAlignment(SwingConstants.CENTER);
         add(titulo);
 
         info = new JLabel("Recetas registradas: " + Receta_Control.recetas.size());
-        info.setBounds(0, 85, 344, 30);
+        info.setFont(new Font("Segoe UI", Font.PLAIN, 15));
+        info.setForeground(new Color(0, 220, 190));
+        info.setBounds(0, 100, 414, 30);
         info.setHorizontalAlignment(SwingConstants.CENTER);
         add(info);
 
-        //Menu Archivo
+        // Menú Archivo
         agregar = new JMenuItem("Agregar receta");
         agregar.addActionListener(new ActionListener(){
             public void actionPerformed(ActionEvent e){
@@ -67,7 +73,7 @@ public class Ventana_Administrador extends JFrame {
         archivo.add(consultar);
         archivo.add(eliminar);
 
-        //Menu Editar
+        // Menú Editar
         modificar = new JMenuItem("Modificar receta");
         modificar.addActionListener(new ActionListener(){
             public void actionPerformed(ActionEvent e){
@@ -78,15 +84,14 @@ public class Ventana_Administrador extends JFrame {
         editar = new JMenu("Editar");
         editar.add(modificar);
 
-        //Menu Salir
-        salir = new JMenuItem("Cerrar sesion");
-        salir.setMaximumSize(salir.getPreferredSize());
+        // Menú Salir
+        salir = new JMenuItem("Cerrar sesión");
         salir.addActionListener(new ActionListener(){
             public void actionPerformed(ActionEvent e){
                 int opcion = JOptionPane.showConfirmDialog(
-                        null,
-                        "¿Desea cerrar la sesion?",
-                        "Cerrar sesion",
+                        Ventana_Administrador.this,
+                        "¿Desea cerrar la sesión?",
+                        "Cerrar sesión",
                         JOptionPane.YES_NO_OPTION);
                 if(opcion == JOptionPane.YES_OPTION){
                     Sesion_Control.cerrarSesion();
@@ -96,13 +101,30 @@ public class Ventana_Administrador extends JFrame {
             }
         });
 
-        //Barra de menú
+        // Barra de menú
         menuBar = new JMenuBar();
+        menuBar.setBackground(new Color(10, 22, 43));
+        menuBar.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+
+        JMenu[] menus = {archivo, editar};
+        for(JMenu menu : menus){
+            menu.setFont(new Font("Segoe UI", Font.BOLD, 13));
+            menu.setForeground(Color.WHITE);
+            menu.setOpaque(true);
+            menu.setBackground(new Color(10, 22, 43));
+        }
+
+        JMenuItem[] opciones = {agregar, consultar, eliminar, modificar, salir};
+        for(JMenuItem opcion : opciones){
+            opcion.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+            opcion.setBackground(Color.WHITE);
+            opcion.setForeground(new Color(15, 32, 60));
+        }
+
         menuBar.add(archivo);
         menuBar.add(editar);
         menuBar.add(salir);
 
         setJMenuBar(menuBar);
-
     }
 }

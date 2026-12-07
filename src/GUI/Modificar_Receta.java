@@ -10,13 +10,15 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Image;
+import java.awt.Font;
+import java.awt.Cursor;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
 
 public class Modificar_Receta extends JFrame {
 
-    //Declaración de variables
+    // Declaración de variables
     JLabel lbuscar, lmin, lclave, lcategoria, lnombre, ltiempo, lporciones, lingredientes, lpreparacion, foto;
     JTextField tbuscar, tclave, tnombre, ttiempo, tporciones;
     JButton buscar, guardar;
@@ -29,19 +31,20 @@ public class Modificar_Receta extends JFrame {
     String claveOriginal;
     String rutaImagenActual;
 
-    //Propiedades de la ventana
+    // Propiedades de la ventana
     public Modificar_Receta(){
         setTitle("Modificar receta");
         setSize(1000, 770);
         setLayout(null);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
+        getContentPane().setBackground(new Color(15, 32, 60));
         componentes();
         habilitarFormulario(false);
         setVisible(true);
     }
 
-    //Creación de objetos
+    // Creación de objetos
     public void componentes(){
         lbuscar = new JLabel("Clave a modificar:");
         lbuscar.setBounds(30, 28, 155, 32);
@@ -63,7 +66,7 @@ public class Modificar_Receta extends JFrame {
         tclave = new JTextField();
         tclave.setBounds(170, 85, 220, 32);
 
-        lcategoria = new JLabel("Categoria:");
+        lcategoria = new JLabel("Categoría:");
         lcategoria.setBounds(30, 130, 130, 30);
 
         ccategoria = new JComboBox<>(Categorias_Comida.LISTA);
@@ -75,7 +78,7 @@ public class Modificar_Receta extends JFrame {
         tnombre = new JTextField();
         tnombre.setBounds(170, 175, 300, 32);
 
-        ltiempo = new JLabel("Tiempo coccion:");
+        ltiempo = new JLabel("Tiempo de cocción:");
         ltiempo.setBounds(30, 220, 130, 30);
 
         ttiempo = new JTextField();
@@ -90,7 +93,7 @@ public class Modificar_Receta extends JFrame {
         tporciones = new JTextField();
         tporciones.setBounds(170, 265, 100, 32);
 
-        lingredientes = new JLabel("Ingredientes (uno por linea):");
+        lingredientes = new JLabel("Ingredientes (uno por línea):");
         lingredientes.setBounds(30, 317, 300, 22);
 
         tingredientes = new JTextArea();
@@ -99,7 +102,7 @@ public class Modificar_Receta extends JFrame {
         scrollIngredientes = new JScrollPane(tingredientes);
         scrollIngredientes.setBounds(30, 343, 440, 150);
 
-        lpreparacion = new JLabel("Modo de preparacion (un paso por linea):");
+        lpreparacion = new JLabel("Modo de preparación (un paso por línea):");
         lpreparacion.setBounds(30, 507, 380, 22);
 
         tpreparacion = new JTextArea();
@@ -110,14 +113,14 @@ public class Modificar_Receta extends JFrame {
 
         foto = new JLabel("Foto", SwingConstants.CENTER);
         foto.setBounds(500, 85, 450, 230);
-        foto.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        foto.setBorder(BorderFactory.createLineBorder(new Color(0, 190, 170), 2));
 
-        //Selector de archivos embebido (JFileChooser), igual que en Practica3
+        // Selector de archivos
         fileChooser = new JFileChooser();
         fileChooser.setBounds(500, 330, 450, 300);
 
         FileNameExtensionFilter filtroImagenes = new FileNameExtensionFilter(
-                "Imagenes (*.jpg, *.png)", "jpg", "jpeg", "png");
+                "Imágenes (*.jpg, *.png)", "jpg", "jpeg", "png");
         fileChooser.addChoosableFileFilter(filtroImagenes);
         fileChooser.setFileFilter(filtroImagenes);
 
@@ -149,7 +152,36 @@ public class Modificar_Receta extends JFrame {
             }
         });
 
-        //Agregar los objetos
+        // Diseño visual
+        JLabel[] etiquetas = {lbuscar, lclave, lcategoria, lnombre, ltiempo,
+            lmin, lporciones, lingredientes, lpreparacion};
+        for(JLabel etiqueta : etiquetas){
+            etiqueta.setFont(new Font("Segoe UI", Font.BOLD, 13));
+            etiqueta.setForeground(Color.WHITE);
+        }
+
+        JTextField[] campos = {tbuscar, tclave, tnombre, ttiempo, tporciones};
+        for(JTextField campo : campos){
+            campo.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        }
+
+        tingredientes.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        tpreparacion.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        ccategoria.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        foto.setForeground(Color.WHITE);
+        foto.setFont(new Font("Segoe UI", Font.BOLD, 16));
+
+        JButton[] botones = {buscar, guardar};
+        for(JButton boton : botones){
+            boton.setFont(new Font("Segoe UI", Font.BOLD, 13));
+            boton.setBackground(new Color(0, 190, 170));
+            boton.setForeground(Color.WHITE);
+            boton.setFocusPainted(false);
+            boton.setBorderPainted(false);
+            boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        }
+
+        // Agregar los objetos
         add(lbuscar);
         add(tbuscar);
         add(buscar);
@@ -173,10 +205,11 @@ public class Modificar_Receta extends JFrame {
         add(guardar);
     }
 
-    //Busca la receta por clave y llena el formulario con sus datos
+    // Busca la receta por clave y llena el formulario con sus datos
     public void buscarReceta(){
         String clave = tbuscar.getText().trim();
         Receta_Datos r = Receta_Control.buscar(clave);
+
         if(r == null){
             JOptionPane.showMessageDialog(this, "No existe ninguna receta con esa clave.", "No encontrada", JOptionPane.WARNING_MESSAGE);
             habilitarFormulario(false);
@@ -209,10 +242,10 @@ public class Modificar_Receta extends JFrame {
         habilitarFormulario(true);
     }
 
-    //Valida y guarda los cambios sobre la receta encontrada
+    // Valida y guarda los cambios sobre la receta encontrada
     public void guardarCambios(){
         if(claveOriginal == null){
-            JOptionPane.showMessageDialog(this, "Primero busca una receta valida por su clave.", "Aviso", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Primero busca una receta válida por su clave.", "Aviso", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -238,7 +271,7 @@ public class Modificar_Receta extends JFrame {
             return;
         }
         if(preparacion.isEmpty()){
-            JOptionPane.showMessageDialog(this, "Debes ingresar el modo de preparacion.", "Datos incompletos", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Debes ingresar el modo de preparación.", "Datos incompletos", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -246,11 +279,11 @@ public class Modificar_Receta extends JFrame {
         try{
             tiempo = Integer.parseInt(ttiempo.getText().trim());
             if(tiempo <= 0){
-                JOptionPane.showMessageDialog(this, "El tiempo de coccion debe ser mayor a cero.", "Dato invalido", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this, "El tiempo de cocción debe ser mayor a cero.", "Dato inválido", JOptionPane.WARNING_MESSAGE);
                 return;
             }
         }catch(NumberFormatException e){
-            JOptionPane.showMessageDialog(this, "El tiempo de coccion debe ser un numero.", "Dato invalido", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "El tiempo de cocción debe ser un número.", "Dato inválido", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -258,18 +291,18 @@ public class Modificar_Receta extends JFrame {
         try{
             porciones = Integer.parseInt(tporciones.getText().trim());
             if(porciones <= 0){
-                JOptionPane.showMessageDialog(this, "Las porciones deben ser mayores a cero.", "Dato invalido", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Las porciones deben ser mayores a cero.", "Dato inválido", JOptionPane.WARNING_MESSAGE);
                 return;
             }
         }catch(NumberFormatException e){
-            JOptionPane.showMessageDialog(this, "Las porciones deben ser un numero.", "Dato invalido", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Las porciones deben ser un número.", "Dato inválido", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
         String rutaImagen = rutaImagenActual;
         if(imagenSeleccionada != null){
             if(!Imagen_Util.resolucionValida(imagenSeleccionada)){
-                JOptionPane.showMessageDialog(this, "La imagen debe tener una resolucion minima de 200x200 px.", "Imagen invalida", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this, "La imagen debe tener una resolución mínima de 200x200 px.", "Imagen inválida", JOptionPane.WARNING_MESSAGE);
                 return;
             }
             rutaImagen = Imagen_Util.copiar(imagenSeleccionada, claveNueva);
@@ -287,11 +320,11 @@ public class Modificar_Receta extends JFrame {
         Receta_Datos actualizada = new Receta_Datos(claveNueva, nombre, categoria, ingredientes, preparacion, tiempo, porciones, rutaImagen);
         Receta_Control.modificar(claveOriginal, actualizada);
 
-        JOptionPane.showMessageDialog(this, "Receta modificada correctamente.", "Exito", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(this, "Receta modificada correctamente.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
         dispose();
     }
 
-    //Activa o desactiva los campos del formulario (hasta que se busque una receta valida)
+    // Activa o desactiva los campos del formulario
     public void habilitarFormulario(boolean activo){
         tclave.setEnabled(activo);
         ccategoria.setEnabled(activo);
@@ -304,7 +337,7 @@ public class Modificar_Receta extends JFrame {
         guardar.setEnabled(activo);
     }
 
-    //Recorre el árbol interno del JFileChooser y oculta sus botones de vista
+    // Oculta los botones de vista del selector de archivos
     public void ocultarBotonesDeVista(Container contenedor){
         for(Component comp : contenedor.getComponents()){
             if(comp instanceof JToggleButton){

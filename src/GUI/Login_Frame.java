@@ -2,67 +2,84 @@ package GUI;
 
 import Control.Sesion_Control;
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class Login_Frame extends JFrame {
 
-    //Declaración de variables
+    // Declaración de variables
     JLabel usuario, contrasenia, titulo;
     JTextField tusuario;
     JPasswordField pcontrasenia;
     JButton acceder;
 
-    //Propiedades de la ventana
+    // Propiedades de la ventana
     public Login_Frame(){
-        setTitle("Iniciar sesion");
-        setSize(400, 330);
+        setTitle("Iniciar sesión");
+        setSize(420, 360);
         setLayout(null);
+        setResizable(false);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
+        getContentPane().setBackground(new Color(15, 32, 60));
         componentes();
         setVisible(true);
     }
 
-    //Creación de objetos
+    // Creación de objetos
     public void componentes(){
-        titulo = new JLabel("Recetario");
-        titulo.setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 20));
-        titulo.setBounds(150, 30, 300, 30);
+        titulo = new JLabel("RECETARIO");
+        titulo.setFont(new Font("Segoe UI", Font.BOLD, 26));
+        titulo.setForeground(Color.WHITE);
+        titulo.setBounds(125, 30, 200, 35);
 
         usuario = new JLabel("Usuario:");
-        usuario.setBounds(40, 85, 200, 22);
+        usuario.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        usuario.setForeground(Color.WHITE);
+        usuario.setBounds(55, 95, 200, 22);
 
         tusuario = new JTextField();
-        tusuario.setBounds(110,85, 230, 30);
+        tusuario.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        tusuario.setBounds(55, 120, 295, 32);
 
         contrasenia = new JLabel("Contraseña:");
-        contrasenia.setBounds(30, 155, 200, 22);
+        contrasenia.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        contrasenia.setForeground(Color.WHITE);
+        contrasenia.setBounds(55, 170, 200, 22);
 
         pcontrasenia = new JPasswordField();
-        pcontrasenia.setBounds(110, 155, 230, 30);
+        pcontrasenia.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        pcontrasenia.setBounds(55, 195, 295, 32);
 
-        acceder = new JButton("Acceder");
-        acceder.setBounds(155, 220, 100, 32);
+        acceder = new JButton("ACCEDER");
+        acceder.setBounds(135, 260, 140, 38);
+        acceder.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        acceder.setBackground(new Color(0, 190, 170));
+        acceder.setForeground(Color.WHITE);
+        acceder.setFocusPainted(false);
+        acceder.setBorderPainted(false);
+        acceder.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
         acceder.addActionListener(new ActionListener(){
             public void actionPerformed(ActionEvent e){
                 validarAcceso();
             }
         });
 
-      
-        //Agregar los objetos
+        // Agregar los objetos
         add(titulo);
         add(usuario);
         add(tusuario);
         add(contrasenia);
         add(pcontrasenia);
         add(acceder);
-        //Permite entrar con la tecla Enter
+
+        // Permite entrar con la tecla Enter
         getRootPane().setDefaultButton(acceder);
     }
 
-    //Revisa usuario/contraseña y abre la ventana que corresponde
+    // Revisa usuario/contraseña y abre la ventana correspondiente
     public void validarAcceso(){
         String nombreUsuario = tusuario.getText().trim();
         String clave = new String(pcontrasenia.getPassword());
